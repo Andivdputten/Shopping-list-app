@@ -146,10 +146,8 @@ async function capture(page) {
       barcodePreview: text("barcodePreview"),
       scannerMessage: text("scannerMessage"),
       subtitle: text("pageSubtitle"),
-      listMode: text("planModeButton") + " / " + text("shopModeButton"),
-      listAddPreview: text("listAddPreview"),
       shoppingSections: text("shoppingSections"),
-      listAction: text("listActionButton"),
+      listMove: text("listMoveButton"),
       moveList: text("moveList"),
       badges: [text("listTabBadge"), text("pantryTabBadge")],
       stockList: text("stockList"),
@@ -271,15 +269,11 @@ test("main flows match the recorded reference", { timeout: 120000 }, async () =>
     await settle();
     await record("start");
 
-    // Shopping list: add by name, then the same name with an amount, which is added to the item.
+    // Shopping list: add by name.
     await tab("list");
     await setValue("listAddInput", "Appels");
     await click("#listAddButton");
     await record("quick add");
-    await setValue("listAddInput", "2 appels");
-    await record("add box finds the same item");
-    await click("#listAddButton");
-    await record("amount added to existing item");
 
     // Scanner: known product, rescan of the same product, unknown product.
     await tab("scanner");
@@ -309,45 +303,43 @@ test("main flows match the recorded reference", { timeout: 120000 }, async () =>
     await click("#addButton");
     await record("add second known product");
 
-    // List: Shop mode, tick, "Done shopping" to the pantry, then edit, delete and Undo in Plan mode.
+    // List: tick, move the ticked items to the pantry, then edit and delete (with its confirmation).
     await tab("list");
     const tick = (name) =>
       page.evaluate((itemName) => {
-        const row = [...document.querySelectorAll("#shoppingSections .shop-row")].find((r) =>
+        const row = [...document.querySelectorAll("#shoppingSections .list-row")].find((r) =>
           r.textContent.includes(itemName)
         );
         row.querySelector("input").click();
       }, name);
-    await click("#shopModeButton");
-    await record("shop mode");
     await tick("Halfvolle melk");
     await record("mark bought");
-    await click("#listActionButton");
-    await record("done shopping confirmation");
+    await click("#listMoveButton");
+    await record("move to pantry confirmation");
     await click("#moveConfirmButton");
     await record("move to stock");
     await tick("Volkoren pasta");
-    await click("#listActionButton");
+    await click("#listMoveButton");
     await click("#moveConfirmButton");
     await record("move pasta to stock");
-    await click("#planModeButton");
-    await click("#shoppingSections .plan-row-main");
+    await click("#shoppingSections .list-row-main");
     await setValue("listItemName", "Rode appels");
     await setValue("listItemNote", "Elstar");
     await click("#listItemSaveButton");
     await record("edit item");
     await page.evaluate(() =>
-      document.querySelectorAll("#shoppingSections .plan-row-main")[1].click()
+      document.querySelectorAll("#shoppingSections .list-row-main")[1].click()
     );
     await click("#listItemDeleteButton");
-    await record("delete item");
-    await click("#toast .toast-action");
-    await record("undo delete");
+    await click("#listItemKeepButton");
+    await click("#listItemCancelButton");
+    await record("delete kept");
     await page.evaluate(() =>
-      document.querySelectorAll("#shoppingSections .plan-row-main")[1].click()
+      document.querySelectorAll("#shoppingSections .list-row-main")[1].click()
     );
     await click("#listItemDeleteButton");
-    await record("delete item again");
+    await click("#listItemConfirmDeleteButton");
+    await record("delete item");
 
     // Pantry: quantity controls, pantry scanner with known, unknown and skipped barcodes, return to list.
     await tab("pantry");

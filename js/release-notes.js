@@ -3,6 +3,18 @@
 
 export const RELEASE_NOTES = [
   {
+    version: "v46",
+    date: "2026-12-15",
+    title: "A simpler shopping list",
+    notes: [
+      "The list is one plain list again, grouped by aisle: no more Plan and Shop. Tick things off whenever you like; ticked items collect under In your basket at the bottom.",
+      'When something is ticked, "Move to pantry" puts it all in your pantry at once, after showing what changes.',
+      "Type an item and tap Add. It lands in the aisle you used before for it, or its pantry aisle. Set the amount by tapping the item.",
+      "Tap an item to change its amount, aisle or note. Delete is in there too and asks first, because it can't be undone.",
+      "Gone: − and + on each row, quick amounts, reading amounts from what you type, and running-low suggestions."
+    ]
+  },
+  {
     version: "v45",
     date: "2026-11-27",
     title: "A new shopping list: Plan and Shop",

@@ -85,8 +85,9 @@ export const RELEASE_SEEN_STORAGE_KEY = "grocery_scanner_release_seen_v1";
 // Which aisle each item name was last put in, on this device only (js/aisle-memory.js). Not in backups.
 export const AISLE_MEMORY_STORAGE_KEY = "grocery_scanner_aisle_memory_v1";
 
-// The shopping list's last mode on this device: "plan" or "shop".
-export const LIST_MODE_STORAGE_KEY = "grocery_scanner_list_mode_v1";
+// Where the list's old Plan/Shop mode was remembered (release 45 only). The modes are gone, so
+// js/shopping-list.js removes this key at start-up; nothing reads or writes it any more.
+export const OLD_LIST_MODE_STORAGE_KEY = "grocery_scanner_list_mode_v1";
 
 export const BACKUP_APP_ID = "grocery-scanner-backup";
 

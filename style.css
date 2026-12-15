@@ -26,7 +26,6 @@
   --warn-strong: #92400e;
   --amber: #f59e0b;
   --amber-dark: #d97706;
-  --seg-on: #ffffff;
   --button-neutral: #e5e7eb;
   --button-neutral-ink: #111827;
   --button-disabled: #cbd5e1;
@@ -73,7 +72,6 @@
     --warn-strong: #fcd34d;
     --amber: #fbbf24;
     --amber-dark: #f59e0b;
-    --seg-on: #34413a;
     --button-neutral: #2a332d;
     --button-neutral-ink: #e6ebe7;
     --button-disabled: #2a332d;
@@ -1225,9 +1223,9 @@ button:disabled {
   align-items: stretch;
 }
 
-/* ================= Shopping list: Plan and Shop ================= */
+/* ================= Shopping list ================= */
 
-/* Room for the action bar ("Start shopping", "Done shopping") above the tab bar. */
+/* Room for the "Move to pantry" bar above the tab bar. */
 .list-panel {
   max-width: 720px;
   margin: 0 auto;
@@ -1242,94 +1240,6 @@ button:disabled {
 }
 
 .text-button.danger {
-  color: var(--danger);
-}
-
-.tonal-button {
-  flex: 1;
-  background: var(--brand-tint);
-  color: var(--brand-dark);
-  font-weight: 700;
-}
-
-.icon-button {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  background: transparent;
-  color: var(--ink);
-}
-
-.icon-button svg {
-  width: 22px;
-  height: 22px;
-}
-
-.list-modebar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.segmented {
-  flex: 1;
-  display: flex;
-  padding: 3px;
-  border-radius: 12px;
-  background: var(--surface-2);
-}
-
-.segmented button {
-  flex: 1;
-  min-height: 44px;
-  padding: 0 8px;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.segmented button[aria-pressed="true"] {
-  background: var(--seg-on);
-  color: var(--ink);
-  box-shadow: var(--shadow);
-}
-
-.list-menu-wrap {
-  position: relative;
-}
-
-.list-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 4px);
-  z-index: 6;
-  min-width: 200px;
-  padding: 6px 0;
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-lift);
-}
-
-.list-menu-item {
-  width: 100%;
-  min-height: 48px;
-  border-radius: 0;
-  background: transparent;
-  text-align: left;
-  font-size: 15px;
-}
-
-.list-menu-item:hover {
-  background: var(--surface-2);
-}
-
-.list-menu-item.danger {
   color: var(--danger);
 }
 
@@ -1371,110 +1281,15 @@ button:disabled {
   opacity: 1;
 }
 
-.list-add-preview {
-  margin-top: 6px;
-  padding: 10px 6px 6px;
-  border-top: 1px solid var(--border);
-}
-
-.list-add-label {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.chips-center {
-  justify-content: center;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 14px;
-}
-
-.chip-static {
-  min-height: 32px;
-}
-
-.chip-on,
-.chip[aria-pressed="true"],
-.chip-choice:has(input:checked) {
-  border-color: var(--brand);
-  background: var(--brand-tint);
-  color: var(--brand-dark);
-  font-weight: 700;
-}
-
-.chip-note {
-  white-space: nowrap;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-/* Aisle choices are real radio buttons (arrow keys work); the round dot itself is hidden. */
-.chip-choice input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.chip-choice:has(input:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.dupe-warning {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--warn-bg);
-  color: var(--warn-strong);
-  font-size: 14px;
-}
-
-.dupe-warning strong {
-  display: block;
-}
-
-.dupe-button {
-  margin-top: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1.5px solid currentColor;
-  background: transparent;
-  color: inherit;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.plan-card {
-  padding: 4px 0;
+.list-card {
+  padding-top: 4px;
 }
 
 .aisle-heading {
   display: flex;
   justify-content: space-between;
   margin: 0;
-  padding: 12px 14px 4px;
+  padding: 12px 16px 4px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1482,44 +1297,96 @@ button:disabled {
   color: var(--ink-soft);
 }
 
-.plan-list,
-.shop-list {
+/* "In your basket": set apart from the aisles above it by a strip of the page background. */
+.basket-heading {
+  margin-top: 8px;
+  border-top: 6px solid var(--bg);
+}
+
+.list-rows {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.plan-row {
+.list-row {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 60px;
-  padding: 4px 8px 4px 0;
+  align-items: stretch;
+  min-height: 56px;
   border-top: 1px solid var(--border);
 }
 
-.plan-row-main {
+.list-rows li:first-child {
+  border-top: 0;
+}
+
+/* The whole strip left of the name toggles the tick, so the target is 52 px wide and the row tall. */
+.list-tick {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  cursor: pointer;
+}
+
+.list-tick input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--ink-soft);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.list-tick input:checked {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.list-tick input:checked::after {
+  content: "";
+  width: 7px;
+  height: 13px;
+  border: solid var(--on-brand);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.list-row-main {
   flex: 1;
   min-width: 0;
-  align-self: stretch;
-  padding: 8px 6px 8px 14px;
-  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 0;
+  border-radius: 0;
   background: transparent;
   color: var(--ink);
   text-align: left;
 }
 
-.plan-row-main:hover {
+.list-row-main:hover {
   background: var(--surface-2);
 }
 
-.plan-row-name {
+.list-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-row-name {
   display: block;
+  font-size: 17px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.plan-row-sub {
+.list-row-note {
   display: block;
   margin-top: 2px;
   font-size: 14px;
@@ -1527,74 +1394,47 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.stepper {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.stepper-button {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 12px;
-  background: var(--brand-tint);
-  color: var(--brand-dark);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.stepper-button:disabled {
-  background: var(--surface-2);
-  color: var(--ink-soft);
-  opacity: 1;
-}
-
-.stepper-value {
-  min-width: 64px;
-  padding: 0 4px;
+.list-row-amount {
+  font-weight: 600;
   white-space: nowrap;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* Grams and litres: the amount opens the item sheet, which has presets for the unit. */
-.amount-button {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 144px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.amount-button:hover {
-  border-color: var(--brand);
-}
-
-.amount-button svg {
-  width: 14px;
-  height: 14px;
-  color: var(--ink-soft);
-}
-
-.amount-button.ghost {
-  border-style: dashed;
+/* Ticked: struck through and softer, but still at least 4.5:1 (no opacity). */
+.list-row.bought .list-row-name,
+.list-row.bought .list-row-amount {
   color: var(--ink-soft);
   font-weight: 500;
+  text-decoration: line-through;
 }
 
-.list-action-bar {
+/* A just-added row is tinted for a moment so you can see where it went. */
+.list-row.just-added {
+  animation: just-added 1.6s ease-out;
+}
+
+@keyframes just-added {
+  from {
+    background: var(--brand-tint);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.list-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px 6px;
+  border-top: 1px solid var(--border);
+}
+
+.list-foot .text-button {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.list-move-bar {
   position: fixed;
   left: 16px;
   right: 16px;
@@ -1605,161 +1445,26 @@ button:disabled {
   margin: 0 auto;
 }
 
-.list-action-bar button {
+.list-move-bar button {
   min-height: 52px;
   font-weight: 700;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
-.list-empty,
-.list-all-done {
-  padding: 28px 20px 22px;
+.list-empty {
+  padding: 28px 20px;
   text-align: center;
 }
 
-.list-empty h3,
-.list-all-done h3 {
+.list-empty h3 {
   margin: 0 0 6px;
   font-size: 18px;
 }
 
-.list-empty p:not(.list-add-label),
-.list-all-done p {
-  margin: 0 0 18px;
+.list-empty p {
+  margin: 0;
   color: var(--ink-soft);
   line-height: 1.45;
-}
-
-.list-all-done p {
-  margin-bottom: 0;
-}
-
-.list-empty-glyph {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 12px;
-  border-radius: 16px;
-  background: var(--brand-tint);
-  color: var(--brand-dark);
-}
-
-.list-empty-glyph.round {
-  border-radius: 50%;
-}
-
-.list-empty-glyph svg {
-  width: 28px;
-  height: 28px;
-}
-
-.shop-progress {
-  margin: 0 2px 4px;
-}
-
-.shop-progress-label {
-  margin: 4px 0 8px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.shop-progress-bar {
-  height: 10px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: var(--surface-2);
-}
-
-.shop-progress-fill {
-  display: block;
-  height: 100%;
-  border-radius: 5px;
-  background: var(--brand);
-}
-
-.shop-aisle {
-  margin: 0;
-  padding: 18px 4px 6px;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.shop-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 68px;
-  padding: 8px 14px;
-  border-top: 1px solid var(--border);
-  cursor: pointer;
-}
-
-.shop-list li:first-child .shop-row {
-  border-top: 0;
-}
-
-.shop-row input {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  padding: 0;
-  border: 2.5px solid var(--ink-soft);
-  border-radius: 9px;
-  background: var(--surface);
-  cursor: pointer;
-}
-
-.shop-row input:checked {
-  border-color: var(--brand);
-  background: var(--brand);
-}
-
-.shop-row input:checked::after {
-  content: "";
-  width: 8px;
-  height: 14px;
-  border: solid var(--on-brand);
-  border-width: 0 3px 3px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-
-.shop-name {
-  flex: 1;
-  min-width: 0;
-  font-size: 19px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.shop-note {
-  display: block;
-  margin-top: 2px;
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-.shop-amount {
-  font-size: 18px;
-  font-weight: 700;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Ticked: struck through and softer, but still at least 4.5:1 (no opacity). */
-.shop-row:has(input:checked) .shop-name,
-.shop-row:has(input:checked) .shop-amount {
-  color: var(--ink-soft);
-  font-weight: 500;
-  text-decoration: line-through;
 }
 
 .save-error {
@@ -1817,16 +1522,6 @@ button:disabled {
 
 .sheet-amount select {
   flex: 0 0 112px;
-}
-
-#listItemPresets {
-  margin-top: 8px;
-}
-
-.sheet-aisles {
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 
 .sheet-more {
@@ -1888,6 +1583,28 @@ button:disabled {
   margin-left: auto;
 }
 
+/* "Delete Milk?" in the item sheet, in place of its buttons. */
+.sheet-confirm {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.sheet-confirm p {
+  margin: 0 0 10px;
+}
+
+.sheet-confirm .sheet-actions-end {
+  justify-content: flex-end;
+}
+
+.sheet-confirm .delete-button {
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .sheet-actions .primary-button {
   flex: 0 0 auto;
   font-weight: 700;
@@ -1945,7 +1662,7 @@ button:disabled {
   }
 }
 
-/* Keep pop-ups (such as Undo) above the list's action bar instead of on top of it. */
-body:has(.list-panel.active .list-action-bar:not(.hidden)) .toast {
+/* Keep pop-ups above the list's "Move to pantry" bar instead of on top of it. */
+body:has(.list-panel.active .list-move-bar:not(.hidden)) .toast {
   bottom: calc(144px + env(safe-area-inset-bottom));
 }

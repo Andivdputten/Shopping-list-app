@@ -19,10 +19,8 @@
     "barcodePreview": "",
     "scannerMessage": "Scanner idle.",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop",
-    "listAddPreview": "",
-    "shoppingSections": "Your shopping list is emptyType what you need above, or scan a product on the Scanner tab.",
-    "listAction": "",
+    "shoppingSections": "Your list is emptyType what you need above, or scan a product on the Scanner tab.",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "0",
@@ -57,13 +55,13 @@
     ],
     "toast": "",
     "storage": {
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
     "name": "quick add",
     "title": "Shopping list",
-    "status": "Added \"Appels\" to your shopping list.",
+    "status": "Added \"Appels\" to your list.",
     "formTitle": "Add item",
     "form": [
       "",
@@ -80,10 +78,8 @@
     "barcodePreview": "",
     "scannerMessage": "Scanner idle.",
     "subtitle": "1 to buy",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit AppelsSet amount",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Appels Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "1",
@@ -144,181 +140,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45"
-    }
-  },
-  {
-    "name": "add box finds the same item",
-    "title": "Shopping list",
-    "status": "Added \"Appels\" to your shopping list.",
-    "formTitle": "Add item",
-    "form": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "barcodePreview": "",
-    "scannerMessage": "Scanner idle.",
-    "subtitle": "1 to buy",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "Will be added asAppels2No aisleAppels is already on your list.Add as a separate item instead",
-    "shoppingSections": "No aisle1Edit AppelsSet amount",
-    "listAction": "Start shopping · 1 item",
-    "moveList": "",
-    "badges": [
-      "1",
-      "0"
-    ],
-    "stockList": "",
-    "pantryScanMessage": "Scanner idle.",
-    "pantryUnknownText": "",
-    "recipeEditorModeText": "Creating a new recipe.",
-    "recipeBuilderMessage": "",
-    "recipeItemOptions": [
-      "Select an ingredient",
-      "Appels (no nutrition data)",
-      "+ Other ingredient (not in pantry)"
-    ],
-    "recipeIngredientsList": "",
-    "recipeTotals": "",
-    "savedRecipesList": "",
-    "aiSection": [
-      "AI recipe suggestions",
-      "Get recipe ideas based on what's currently in your pantry stock.",
-      "Suggest recipes from my stock"
-    ],
-    "aiSuggestStatus": "",
-    "aiRecipeResults": "",
-    "apiKeyStatus": "No API key saved yet.",
-    "backupStatus": "",
-    "stats": [
-      "",
-      "",
-      "",
-      "0 of 1 item counted."
-    ],
-    "toast": "✓ Appels added to your list",
-    "storage": {
-      "grocery_scanner_items_v6": [
-        {
-          "id": "id-1",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Appels",
-          "quantity": null,
-          "unit": "",
-          "category": "",
-          "note": "",
-          "barcode": "",
-          "nutrition": {
-            "kcal100g": null,
-            "protein100g": null,
-            "carbs100g": null,
-            "fat100g": null,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": null,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        }
-      ],
-      "grocery_scanner_release_seen_v1": "v45"
-    }
-  },
-  {
-    "name": "amount added to existing item",
-    "title": "Shopping list",
-    "status": "Updated \"Appels\" to 2.",
-    "formTitle": "Add item",
-    "form": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "barcodePreview": "",
-    "scannerMessage": "Scanner idle.",
-    "subtitle": "1 to buy",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Appels−2+",
-    "listAction": "Start shopping · 1 item",
-    "moveList": "",
-    "badges": [
-      "1",
-      "0"
-    ],
-    "stockList": "",
-    "pantryScanMessage": "Scanner idle.",
-    "pantryUnknownText": "",
-    "recipeEditorModeText": "Creating a new recipe.",
-    "recipeBuilderMessage": "",
-    "recipeItemOptions": [
-      "Select an ingredient",
-      "Appels (no nutrition data)",
-      "+ Other ingredient (not in pantry)"
-    ],
-    "recipeIngredientsList": "",
-    "recipeTotals": "",
-    "savedRecipesList": "",
-    "aiSection": [
-      "AI recipe suggestions",
-      "Get recipe ideas based on what's currently in your pantry stock.",
-      "Suggest recipes from my stock"
-    ],
-    "aiSuggestStatus": "",
-    "aiRecipeResults": "",
-    "apiKeyStatus": "No API key saved yet.",
-    "backupStatus": "",
-    "stats": [
-      "",
-      "",
-      "",
-      "0 of 1 item counted."
-    ],
-    "toast": "✓ Appels is now 2",
-    "storage": {
-      "grocery_scanner_items_v6": [
-        {
-          "id": "id-1",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Appels",
-          "quantity": 2,
-          "unit": "",
-          "category": "",
-          "note": "",
-          "barcode": "",
-          "nutrition": {
-            "kcal100g": null,
-            "protein100g": null,
-            "carbs100g": null,
-            "fat100g": null,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": null,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        }
-      ],
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -341,10 +163,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Halfvolle melk",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Appels−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Appels Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "1",
@@ -378,7 +198,7 @@
       "",
       "0 of 1 item counted."
     ],
-    "toast": "✓ Appels is now 2",
+    "toast": "✓ Appels added to your list",
     "storage": {
       "grocery_scanner_barcode_cache_v1": {
         "8710000000001": {
@@ -405,7 +225,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -425,7 +245,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -448,10 +268,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Halfvolle melk",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Appels−2+Dairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A · Scanned−2+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle1Edit AppelsDairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2 Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "2",
@@ -516,7 +334,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -559,7 +377,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -582,10 +400,8 @@
     "barcodePreview": "",
     "scannerMessage": "Matched existing item: Halfvolle melk",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Appels−2+Dairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A · Scanned−2+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle1Edit AppelsDairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2 Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "2",
@@ -650,7 +466,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -693,7 +509,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -716,10 +532,8 @@
     "barcodePreview": "",
     "scannerMessage": "New barcode ready: 8710000000099",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Appels−2+Dairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A · Scanned−2+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle1Edit AppelsDairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2 Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "2",
@@ -789,7 +603,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -832,7 +646,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -855,10 +669,8 @@
     "barcodePreview": "",
     "scannerMessage": "New barcode ready: 8710000000099",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop · 3",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Appels−2+Dairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A · Scanned−2+Pantry1Edit MysterieScannedSet amount",
-    "listAction": "Start shopping · 3 items",
+    "shoppingSections": "No aisle1Edit AppelsDairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2Pantry1Edit Mysterie Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "3",
@@ -930,7 +742,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -996,7 +808,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -1019,10 +831,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Appels−2+Dairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A · Scanned−2+Pantry2Edit MysterieScannedSet amountEdit Volkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: A · ScannedSet amount",
-    "listAction": "Start shopping · 4 items",
+    "shoppingSections": "No aisle1Edit AppelsDairy1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2Pantry2Edit MysterieEdit Volkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: A Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "4",
@@ -1114,7 +924,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -1203,215 +1013,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45"
-    }
-  },
-  {
-    "name": "shop mode",
-    "title": "Shopping list",
-    "status": "Added \"Volkoren pasta\".",
-    "formTitle": "Add item",
-    "form": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "barcodePreview": "",
-    "scannerMessage": "External match: Volkoren pasta",
-    "subtitle": "4 to buy",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "0 of 4 in your basketNo aisleAppels2DairyHalfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2PantryMysterieVolkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: A",
-    "listAction": "",
-    "moveList": "",
-    "badges": [
-      "4",
-      "0"
-    ],
-    "stockList": "",
-    "pantryScanMessage": "Scanner idle.",
-    "pantryUnknownText": "",
-    "recipeEditorModeText": "Creating a new recipe.",
-    "recipeBuilderMessage": "",
-    "recipeItemOptions": [
-      "Select an ingredient",
-      "Appels (no nutrition data)",
-      "Halfvolle melk",
-      "Mysterie (no nutrition data)",
-      "Volkoren pasta",
-      "+ Other ingredient (not in pantry)"
-    ],
-    "recipeIngredientsList": "",
-    "recipeTotals": "",
-    "savedRecipesList": "",
-    "aiSection": [
-      "AI recipe suggestions",
-      "Get recipe ideas based on what's currently in your pantry stock.",
-      "Suggest recipes from my stock"
-    ],
-    "aiSuggestStatus": "",
-    "aiRecipeResults": "",
-    "apiKeyStatus": "No API key saved yet.",
-    "backupStatus": "",
-    "stats": [
-      "",
-      "",
-      "920 kcal totalProtein70g (30%)Carbs96g (41%)Fat30g (29%)",
-      "Based on 1 of 4 items with known amount and nutrition data."
-    ],
-    "toast": "✓ Volkoren pasta added to your list",
-    "storage": {
-      "grocery_scanner_aisle_memory_v1": {
-        "halfvolle melk": "Dairy",
-        "mysterie": "Pantry",
-        "volkoren pasta": "Pantry"
-      },
-      "grocery_scanner_barcode_cache_v1": {
-        "8710000000001": {
-          "found": true,
-          "data": {
-            "name": "Halfvolle melk",
-            "brand": "Testmerk",
-            "packageQuantity": "1 l",
-            "category": "Dairy",
-            "nutriScore": "a",
-            "nutrition": {
-              "kcal100g": 46,
-              "protein100g": 3.5,
-              "carbs100g": 4.8,
-              "fat100g": 1.5,
-              "fiber100g": null
-            }
-          },
-          "cachedAt": 1768471200000
-        },
-        "8710000000099": {
-          "found": false,
-          "data": null,
-          "cachedAt": 1768471200000
-        },
-        "8710000000002": {
-          "found": true,
-          "data": {
-            "name": "Volkoren pasta",
-            "brand": "Testmerk",
-            "packageQuantity": "500 g",
-            "category": "Pantry",
-            "nutriScore": "a",
-            "nutrition": {
-              "kcal100g": 350,
-              "protein100g": 13,
-              "carbs100g": 64,
-              "fat100g": 2.5,
-              "fiber100g": null
-            }
-          },
-          "cachedAt": 1768471200000
-        }
-      },
-      "grocery_scanner_items_v6": [
-        {
-          "id": "id-1",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Appels",
-          "quantity": 2,
-          "unit": "",
-          "category": "",
-          "note": "",
-          "barcode": "",
-          "nutrition": {
-            "kcal100g": null,
-            "protein100g": null,
-            "carbs100g": null,
-            "fat100g": null,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": null,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        },
-        {
-          "id": "id-2",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Halfvolle melk",
-          "quantity": 2,
-          "unit": "",
-          "category": "Dairy",
-          "note": "Brand: Testmerk\nPack size: 1 l\nNutri-Score: A",
-          "barcode": "8710000000001",
-          "nutrition": {
-            "kcal100g": 46,
-            "protein100g": 3.5,
-            "carbs100g": 4.8,
-            "fat100g": 1.5,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": 1000,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        },
-        {
-          "id": "id-3",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Mysterie",
-          "quantity": null,
-          "unit": "",
-          "category": "Pantry",
-          "note": "",
-          "barcode": "8710000000099",
-          "nutrition": {
-            "kcal100g": null,
-            "protein100g": null,
-            "carbs100g": null,
-            "fat100g": null,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": null,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        },
-        {
-          "id": "id-4",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Volkoren pasta",
-          "quantity": null,
-          "unit": "",
-          "category": "Pantry",
-          "note": "Brand: Testmerk\nPack size: 500 g\nNutri-Score: A",
-          "barcode": "8710000000002",
-          "nutrition": {
-            "kcal100g": 350,
-            "protein100g": 13,
-            "carbs100g": 64,
-            "fat100g": 2.5,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": 500,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        }
-      ],
-      "grocery_scanner_list_mode_v1": "shop",
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -1434,10 +1036,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "3 to buy",
-    "listMode": "Plan / Shop · 3",
-    "listAddPreview": "",
-    "shoppingSections": "1 of 4 in your basketNo aisleAppels2DairyHalfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2PantryMysterieVolkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: A",
-    "listAction": "Done shopping · move 1 to pantry",
+    "shoppingSections": "No aisle1Edit AppelsPantry2Edit MysterieEdit Volkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: AIn your basket1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2 Clear list…",
+    "listMove": "Move 1 ticked to pantry",
     "moveList": "",
     "badges": [
       "3",
@@ -1529,7 +1129,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -1618,12 +1218,11 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "shop",
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
-    "name": "done shopping confirmation",
+    "name": "move to pantry confirmation",
     "title": "Shopping list",
     "status": "Marked \"Halfvolle melk\" as bought.",
     "formTitle": "Add item",
@@ -1642,10 +1241,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "3 to buy",
-    "listMode": "Plan / Shop · 3",
-    "listAddPreview": "",
-    "shoppingSections": "1 of 4 in your basketNo aisleAppels2DairyHalfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2PantryMysterieVolkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: A",
-    "listAction": "Done shopping · move 1 to pantry",
+    "shoppingSections": "No aisle1Edit AppelsPantry2Edit MysterieEdit Volkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: AIn your basket1Edit Halfvolle melkBrand: Testmerk Pack size: 1 l Nutri-Score: A2 Clear list…",
+    "listMove": "Move 1 ticked to pantry",
     "moveList": "Halfvolle melkNew · 2",
     "badges": [
       "3",
@@ -1737,7 +1334,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -1826,8 +1423,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "shop",
-      "grocery_scanner_release_seen_v1": "v45"
+      "grocery_scanner_release_seen_v1": "v46"
     }
   },
   {
@@ -1850,10 +1446,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "3 to buy",
-    "listMode": "Plan / Shop · 3",
-    "listAddPreview": "",
-    "shoppingSections": "0 of 3 in your basketNo aisleAppels2PantryMysterieVolkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: A",
-    "listAction": "",
+    "shoppingSections": "No aisle1Edit AppelsPantry2Edit MysterieEdit Volkoren pastaBrand: Testmerk Pack size: 500 g Nutri-Score: A Clear list…",
+    "listMove": "",
     "moveList": "Halfvolle melkNew · 2",
     "badges": [
       "3",
@@ -1945,7 +1539,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -2011,8 +1605,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "shop",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -2059,10 +1652,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "2 to buy",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "0 of 2 in your basketNo aisleAppels2PantryMysterie",
-    "listAction": "",
+    "shoppingSections": "No aisle1Edit AppelsPantry1Edit Mysterie Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -2154,7 +1745,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "",
@@ -2197,8 +1788,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "shop",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -2267,10 +1857,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "2 to buy",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+Pantry1Edit MysterieScannedSet amount",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle1Edit Rode appelsElstarPantry1Edit Mysterie Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -2362,7 +1950,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -2405,8 +1993,212 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
+      "grocery_scanner_stock_v1": [
+        {
+          "id": "id-2",
+          "updatedAt": "2026-01-15T10:00:00.000Z",
+          "name": "Halfvolle melk",
+          "quantity": 2,
+          "unit": "",
+          "category": "Dairy",
+          "note": "Brand: Testmerk\nPack size: 1 l\nNutri-Score: A",
+          "barcode": "8710000000001",
+          "nutrition": {
+            "kcal100g": 46,
+            "protein100g": 3.5,
+            "carbs100g": 4.8,
+            "fat100g": 1.5,
+            "fiber100g": null
+          },
+          "nutritionAmount": null,
+          "packGrams": 1000,
+          "nutritionSource": null,
+          "nevoVersion": null,
+          "restockQuantity": 2
+        },
+        {
+          "id": "id-4",
+          "updatedAt": "2026-01-15T10:00:00.000Z",
+          "name": "Volkoren pasta",
+          "quantity": null,
+          "unit": "",
+          "category": "Pantry",
+          "note": "Brand: Testmerk\nPack size: 500 g\nNutri-Score: A",
+          "barcode": "8710000000002",
+          "nutrition": {
+            "kcal100g": 350,
+            "protein100g": 13,
+            "carbs100g": 64,
+            "fat100g": 2.5,
+            "fiber100g": null
+          },
+          "nutritionAmount": null,
+          "packGrams": 500,
+          "nutritionSource": null,
+          "nevoVersion": null,
+          "restockQuantity": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "delete kept",
+    "title": "Shopping list",
+    "status": "Updated \"Rode appels\".",
+    "formTitle": "Add item",
+    "form": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "barcodePreview": "",
+    "scannerMessage": "External match: Volkoren pasta",
+    "subtitle": "2 to buy",
+    "shoppingSections": "No aisle1Edit Rode appelsElstarPantry1Edit Mysterie Clear list…",
+    "listMove": "",
+    "moveList": "Volkoren pastaNew",
+    "badges": [
+      "2",
+      "2"
+    ],
+    "stockList": "Halfvolle melk−+Brand: Testmerk Pack size: 1 l Nutri-Score: APer 100g: 46 kcal · P 3.5g · C 4.8g · F 1.5g1000 g eachBarcode: 8710000000001DairyReturnWeightVolkoren pasta−+Brand: Testmerk Pack size: 500 g Nutri-Score: APer 100g: 350 kcal · P 13g · C 64g · F 2.5g500 g eachBarcode: 8710000000002PantryReturnWeight",
+    "pantryScanMessage": "Scanner idle.",
+    "pantryUnknownText": "",
+    "recipeEditorModeText": "Creating a new recipe.",
+    "recipeBuilderMessage": "",
+    "recipeItemOptions": [
+      "Select an ingredient",
+      "Halfvolle melk",
+      "Volkoren pasta",
+      "Mysterie (no nutrition data)",
+      "Rode appels (no nutrition data)",
+      "+ Other ingredient (not in pantry)"
+    ],
+    "recipeIngredientsList": "",
+    "recipeTotals": "",
+    "savedRecipesList": "",
+    "aiSection": [
+      "AI recipe suggestions",
+      "Get recipe ideas based on what's currently in your pantry stock.",
+      "Suggest recipes from my stock"
+    ],
+    "aiSuggestStatus": "",
+    "aiRecipeResults": "",
+    "apiKeyStatus": "No API key saved yet.",
+    "backupStatus": "",
+    "stats": [
+      "920 kcal totalProtein70g (30%)Carbs96g (41%)Fat30g (29%)",
+      "Based on 1 of 2 items with known amount and nutrition data.",
+      "",
+      "0 of 2 items counted."
+    ],
+    "toast": "✓ Rode appels updated",
+    "storage": {
+      "grocery_scanner_aisle_memory_v1": {
+        "halfvolle melk": "Dairy",
+        "mysterie": "Pantry",
+        "volkoren pasta": "Pantry"
+      },
+      "grocery_scanner_barcode_cache_v1": {
+        "8710000000001": {
+          "found": true,
+          "data": {
+            "name": "Halfvolle melk",
+            "brand": "Testmerk",
+            "packageQuantity": "1 l",
+            "category": "Dairy",
+            "nutriScore": "a",
+            "nutrition": {
+              "kcal100g": 46,
+              "protein100g": 3.5,
+              "carbs100g": 4.8,
+              "fat100g": 1.5,
+              "fiber100g": null
+            }
+          },
+          "cachedAt": 1768471200000
+        },
+        "8710000000099": {
+          "found": false,
+          "data": null,
+          "cachedAt": 1768471200000
+        },
+        "8710000000002": {
+          "found": true,
+          "data": {
+            "name": "Volkoren pasta",
+            "brand": "Testmerk",
+            "packageQuantity": "500 g",
+            "category": "Pantry",
+            "nutriScore": "a",
+            "nutrition": {
+              "kcal100g": 350,
+              "protein100g": 13,
+              "carbs100g": 64,
+              "fat100g": 2.5,
+              "fiber100g": null
+            }
+          },
+          "cachedAt": 1768471200000
+        }
+      },
+      "grocery_scanner_items_v6": [
+        {
+          "id": "id-1",
+          "updatedAt": "2026-01-15T10:00:00.000Z",
+          "name": "Rode appels",
+          "quantity": null,
+          "unit": "",
+          "category": "",
+          "note": "Elstar",
+          "barcode": "",
+          "nutrition": {
+            "kcal100g": null,
+            "protein100g": null,
+            "carbs100g": null,
+            "fat100g": null,
+            "fiber100g": null
+          },
+          "nutritionAmount": null,
+          "packGrams": null,
+          "nutritionSource": null,
+          "nevoVersion": null,
+          "restockQuantity": null,
+          "bought": false
+        },
+        {
+          "id": "id-3",
+          "updatedAt": "2026-01-15T10:00:00.000Z",
+          "name": "Mysterie",
+          "quantity": null,
+          "unit": "",
+          "category": "Pantry",
+          "note": "",
+          "barcode": "8710000000099",
+          "nutrition": {
+            "kcal100g": null,
+            "protein100g": null,
+            "carbs100g": null,
+            "fat100g": null,
+            "fiber100g": null
+          },
+          "nutritionAmount": null,
+          "packGrams": null,
+          "nutritionSource": null,
+          "nevoVersion": null,
+          "restockQuantity": null,
+          "bought": false
+        }
+      ],
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -2458,7 +2250,7 @@
   {
     "name": "delete item",
     "title": "Shopping list",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -2475,10 +2267,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "1 to buy",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -2514,7 +2304,7 @@
       "",
       "0 of 1 item counted."
     ],
-    "toast": "Mysterie deletedUndo",
+    "toast": "Mysterie deleted",
     "storage": {
       "grocery_scanner_aisle_memory_v1": {
         "halfvolle melk": "Dairy",
@@ -2569,7 +2359,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -2589,400 +2379,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
-      "grocery_scanner_stock_v1": [
-        {
-          "id": "id-2",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Halfvolle melk",
-          "quantity": 2,
-          "unit": "",
-          "category": "Dairy",
-          "note": "Brand: Testmerk\nPack size: 1 l\nNutri-Score: A",
-          "barcode": "8710000000001",
-          "nutrition": {
-            "kcal100g": 46,
-            "protein100g": 3.5,
-            "carbs100g": 4.8,
-            "fat100g": 1.5,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": 1000,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": 2
-        },
-        {
-          "id": "id-4",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Volkoren pasta",
-          "quantity": null,
-          "unit": "",
-          "category": "Pantry",
-          "note": "Brand: Testmerk\nPack size: 500 g\nNutri-Score: A",
-          "barcode": "8710000000002",
-          "nutrition": {
-            "kcal100g": 350,
-            "protein100g": 13,
-            "carbs100g": 64,
-            "fat100g": 2.5,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": 500,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null
-        }
-      ]
-    }
-  },
-  {
-    "name": "undo delete",
-    "title": "Shopping list",
-    "status": "Put \"Mysterie\" back on your list.",
-    "formTitle": "Add item",
-    "form": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "barcodePreview": "",
-    "scannerMessage": "External match: Volkoren pasta",
-    "subtitle": "2 to buy",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+Pantry1Edit MysterieScannedSet amount",
-    "listAction": "Start shopping · 2 items",
-    "moveList": "Volkoren pastaNew",
-    "badges": [
-      "2",
-      "2"
-    ],
-    "stockList": "Halfvolle melk−+Brand: Testmerk Pack size: 1 l Nutri-Score: APer 100g: 46 kcal · P 3.5g · C 4.8g · F 1.5g1000 g eachBarcode: 8710000000001DairyReturnWeightVolkoren pasta−+Brand: Testmerk Pack size: 500 g Nutri-Score: APer 100g: 350 kcal · P 13g · C 64g · F 2.5g500 g eachBarcode: 8710000000002PantryReturnWeight",
-    "pantryScanMessage": "Scanner idle.",
-    "pantryUnknownText": "",
-    "recipeEditorModeText": "Creating a new recipe.",
-    "recipeBuilderMessage": "",
-    "recipeItemOptions": [
-      "Select an ingredient",
-      "Halfvolle melk",
-      "Volkoren pasta",
-      "Mysterie (no nutrition data)",
-      "Rode appels (no nutrition data)",
-      "+ Other ingredient (not in pantry)"
-    ],
-    "recipeIngredientsList": "",
-    "recipeTotals": "",
-    "savedRecipesList": "",
-    "aiSection": [
-      "AI recipe suggestions",
-      "Get recipe ideas based on what's currently in your pantry stock.",
-      "Suggest recipes from my stock"
-    ],
-    "aiSuggestStatus": "",
-    "aiRecipeResults": "",
-    "apiKeyStatus": "No API key saved yet.",
-    "backupStatus": "",
-    "stats": [
-      "920 kcal totalProtein70g (30%)Carbs96g (41%)Fat30g (29%)",
-      "Based on 1 of 2 items with known amount and nutrition data.",
-      "",
-      "0 of 2 items counted."
-    ],
-    "toast": "Mysterie deletedUndo",
-    "storage": {
-      "grocery_scanner_aisle_memory_v1": {
-        "halfvolle melk": "Dairy",
-        "mysterie": "Pantry",
-        "volkoren pasta": "Pantry"
-      },
-      "grocery_scanner_barcode_cache_v1": {
-        "8710000000001": {
-          "found": true,
-          "data": {
-            "name": "Halfvolle melk",
-            "brand": "Testmerk",
-            "packageQuantity": "1 l",
-            "category": "Dairy",
-            "nutriScore": "a",
-            "nutrition": {
-              "kcal100g": 46,
-              "protein100g": 3.5,
-              "carbs100g": 4.8,
-              "fat100g": 1.5,
-              "fiber100g": null
-            }
-          },
-          "cachedAt": 1768471200000
-        },
-        "8710000000099": {
-          "found": false,
-          "data": null,
-          "cachedAt": 1768471200000
-        },
-        "8710000000002": {
-          "found": true,
-          "data": {
-            "name": "Volkoren pasta",
-            "brand": "Testmerk",
-            "packageQuantity": "500 g",
-            "category": "Pantry",
-            "nutriScore": "a",
-            "nutrition": {
-              "kcal100g": 350,
-              "protein100g": 13,
-              "carbs100g": 64,
-              "fat100g": 2.5,
-              "fiber100g": null
-            }
-          },
-          "cachedAt": 1768471200000
-        }
-      },
-      "grocery_scanner_items_v6": [
-        {
-          "id": "id-1",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Rode appels",
-          "quantity": 2,
-          "unit": "",
-          "category": "",
-          "note": "Elstar",
-          "barcode": "",
-          "nutrition": {
-            "kcal100g": null,
-            "protein100g": null,
-            "carbs100g": null,
-            "fat100g": null,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": null,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        },
-        {
-          "id": "id-3",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Mysterie",
-          "quantity": null,
-          "unit": "",
-          "category": "Pantry",
-          "note": "",
-          "barcode": "8710000000099",
-          "nutrition": {
-            "kcal100g": null,
-            "protein100g": null,
-            "carbs100g": null,
-            "fat100g": null,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": null,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        }
-      ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
-      "grocery_scanner_stock_v1": [
-        {
-          "id": "id-2",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Halfvolle melk",
-          "quantity": 2,
-          "unit": "",
-          "category": "Dairy",
-          "note": "Brand: Testmerk\nPack size: 1 l\nNutri-Score: A",
-          "barcode": "8710000000001",
-          "nutrition": {
-            "kcal100g": 46,
-            "protein100g": 3.5,
-            "carbs100g": 4.8,
-            "fat100g": 1.5,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": 1000,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": 2
-        },
-        {
-          "id": "id-4",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Volkoren pasta",
-          "quantity": null,
-          "unit": "",
-          "category": "Pantry",
-          "note": "Brand: Testmerk\nPack size: 500 g\nNutri-Score: A",
-          "barcode": "8710000000002",
-          "nutrition": {
-            "kcal100g": 350,
-            "protein100g": 13,
-            "carbs100g": 64,
-            "fat100g": 2.5,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": 500,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null
-        }
-      ]
-    }
-  },
-  {
-    "name": "delete item again",
-    "title": "Shopping list",
-    "status": "Removed \"Mysterie\".",
-    "formTitle": "Add item",
-    "form": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "barcodePreview": "",
-    "scannerMessage": "External match: Volkoren pasta",
-    "subtitle": "1 to buy",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
-    "moveList": "Volkoren pastaNew",
-    "badges": [
-      "1",
-      "2"
-    ],
-    "stockList": "Halfvolle melk−+Brand: Testmerk Pack size: 1 l Nutri-Score: APer 100g: 46 kcal · P 3.5g · C 4.8g · F 1.5g1000 g eachBarcode: 8710000000001DairyReturnWeightVolkoren pasta−+Brand: Testmerk Pack size: 500 g Nutri-Score: APer 100g: 350 kcal · P 13g · C 64g · F 2.5g500 g eachBarcode: 8710000000002PantryReturnWeight",
-    "pantryScanMessage": "Scanner idle.",
-    "pantryUnknownText": "",
-    "recipeEditorModeText": "Creating a new recipe.",
-    "recipeBuilderMessage": "",
-    "recipeItemOptions": [
-      "Select an ingredient",
-      "Halfvolle melk",
-      "Volkoren pasta",
-      "Rode appels (no nutrition data)",
-      "+ Other ingredient (not in pantry)"
-    ],
-    "recipeIngredientsList": "",
-    "recipeTotals": "",
-    "savedRecipesList": "",
-    "aiSection": [
-      "AI recipe suggestions",
-      "Get recipe ideas based on what's currently in your pantry stock.",
-      "Suggest recipes from my stock"
-    ],
-    "aiSuggestStatus": "",
-    "aiRecipeResults": "",
-    "apiKeyStatus": "No API key saved yet.",
-    "backupStatus": "",
-    "stats": [
-      "920 kcal totalProtein70g (30%)Carbs96g (41%)Fat30g (29%)",
-      "Based on 1 of 2 items with known amount and nutrition data.",
-      "",
-      "0 of 1 item counted."
-    ],
-    "toast": "Mysterie deletedUndo",
-    "storage": {
-      "grocery_scanner_aisle_memory_v1": {
-        "halfvolle melk": "Dairy",
-        "mysterie": "Pantry",
-        "volkoren pasta": "Pantry"
-      },
-      "grocery_scanner_barcode_cache_v1": {
-        "8710000000001": {
-          "found": true,
-          "data": {
-            "name": "Halfvolle melk",
-            "brand": "Testmerk",
-            "packageQuantity": "1 l",
-            "category": "Dairy",
-            "nutriScore": "a",
-            "nutrition": {
-              "kcal100g": 46,
-              "protein100g": 3.5,
-              "carbs100g": 4.8,
-              "fat100g": 1.5,
-              "fiber100g": null
-            }
-          },
-          "cachedAt": 1768471200000
-        },
-        "8710000000099": {
-          "found": false,
-          "data": null,
-          "cachedAt": 1768471200000
-        },
-        "8710000000002": {
-          "found": true,
-          "data": {
-            "name": "Volkoren pasta",
-            "brand": "Testmerk",
-            "packageQuantity": "500 g",
-            "category": "Pantry",
-            "nutriScore": "a",
-            "nutrition": {
-              "kcal100g": 350,
-              "protein100g": 13,
-              "carbs100g": 64,
-              "fat100g": 2.5,
-              "fiber100g": null
-            }
-          },
-          "cachedAt": 1768471200000
-        }
-      },
-      "grocery_scanner_items_v6": [
-        {
-          "id": "id-1",
-          "updatedAt": "2026-01-15T10:00:00.000Z",
-          "name": "Rode appels",
-          "quantity": 2,
-          "unit": "",
-          "category": "",
-          "note": "Elstar",
-          "barcode": "",
-          "nutrition": {
-            "kcal100g": null,
-            "protein100g": null,
-            "carbs100g": null,
-            "fat100g": null,
-            "fiber100g": null
-          },
-          "nutritionAmount": null,
-          "packGrams": null,
-          "nutritionSource": null,
-          "nevoVersion": null,
-          "restockQuantity": null,
-          "bought": false
-        }
-      ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -3034,7 +2431,7 @@
   {
     "name": "increase quantity",
     "title": "Pantry",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -3051,10 +2448,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -3090,7 +2485,7 @@
       "",
       "0 of 1 item counted."
     ],
-    "toast": "Mysterie deletedUndo",
+    "toast": "Mysterie deleted",
     "storage": {
       "grocery_scanner_aisle_memory_v1": {
         "halfvolle melk": "Dairy",
@@ -3145,7 +2540,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -3165,8 +2560,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -3218,7 +2612,7 @@
   {
     "name": "decrease quantity",
     "title": "Pantry",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -3235,10 +2629,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -3274,7 +2666,7 @@
       "",
       "0 of 1 item counted."
     ],
-    "toast": "Mysterie deletedUndo",
+    "toast": "Mysterie deleted",
     "storage": {
       "grocery_scanner_aisle_memory_v1": {
         "halfvolle melk": "Dairy",
@@ -3329,7 +2721,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -3349,8 +2741,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -3402,7 +2793,7 @@
   {
     "name": "set quantity",
     "title": "Pantry",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -3419,10 +2810,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -3458,7 +2847,7 @@
       "",
       "0 of 1 item counted."
     ],
-    "toast": "Mysterie deletedUndo",
+    "toast": "Mysterie deleted",
     "storage": {
       "grocery_scanner_aisle_memory_v1": {
         "halfvolle melk": "Dairy",
@@ -3513,7 +2902,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -3533,8 +2922,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -3586,7 +2974,7 @@
   {
     "name": "pantry scan known product",
     "title": "Pantry",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -3603,10 +2991,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -3697,7 +3083,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -3717,8 +3103,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -3770,7 +3155,7 @@
   {
     "name": "pantry scan unknown product",
     "title": "Pantry",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -3787,10 +3172,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -3886,7 +3269,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -3906,8 +3289,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -3959,7 +3341,7 @@
   {
     "name": "pantry name unknown product",
     "title": "Pantry",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -3976,10 +3358,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -4076,7 +3456,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -4096,8 +3476,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -4171,7 +3550,7 @@
   {
     "name": "pantry skip unknown product",
     "title": "Pantry",
-    "status": "Removed \"Mysterie\".",
+    "status": "Deleted \"Mysterie\".",
     "formTitle": "Add item",
     "form": [
       "",
@@ -4188,10 +3567,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 1",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle1Edit Rode appelsElstar−2+",
-    "listAction": "Start shopping · 1 item",
+    "shoppingSections": "No aisle1Edit Rode appelsElstar Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "1",
@@ -4293,7 +3670,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -4313,8 +3690,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -4405,10 +3781,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -4510,7 +3884,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -4553,8 +3927,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -4623,10 +3996,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -4728,7 +4099,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -4771,8 +4142,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -4841,10 +4211,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -4946,7 +4314,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -4989,8 +4357,7 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -5059,10 +4426,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -5164,7 +4529,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -5207,7 +4572,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -5253,7 +4617,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -5322,10 +4686,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -5427,7 +4789,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -5470,7 +4832,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -5516,7 +4877,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -5585,10 +4946,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -5690,7 +5049,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -5733,7 +5092,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -5822,7 +5180,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -5891,10 +5249,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -5996,7 +5352,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -6039,7 +5395,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -6128,7 +5483,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -6197,10 +5552,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -6302,7 +5655,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -6345,7 +5698,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -6434,7 +5786,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -6503,10 +5855,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -6608,7 +5958,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -6651,7 +6001,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -6697,7 +6046,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -6766,10 +6115,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -6871,7 +6218,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -6914,7 +6261,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -6960,7 +6306,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -7029,10 +6375,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -7134,7 +6478,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -7177,7 +6521,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -7223,7 +6566,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -7292,10 +6635,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "AI, daily targets, backup and statistics",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -7397,7 +6738,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -7440,7 +6781,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -7486,7 +6826,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -7555,10 +6895,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "AI, daily targets, backup and statistics",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -7661,7 +6999,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -7704,7 +7042,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -7750,7 +7087,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -7819,10 +7156,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -7925,7 +7260,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -7968,7 +7303,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -8014,7 +7348,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -8083,10 +7417,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 2",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle2Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+",
-    "listAction": "Start shopping · 2 items",
+    "shoppingSections": "No aisle2Edit Rode appelsElstarEdit Kruidenmix1 pack Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "2",
@@ -8189,7 +7521,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -8232,7 +7564,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -8321,7 +7652,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -8390,10 +7721,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle4Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+Edit UiFor Pasta met ui: 150 g−1 pcs+Edit OlijfolieFor Pasta met ui: 2 el (28 g)Set amount",
-    "listAction": "Start shopping · 4 items",
+    "shoppingSections": "No aisle4Edit Rode appelsElstarEdit Kruidenmix1 packEdit UiFor Pasta met ui: 150 g1 pcsEdit OlijfolieFor Pasta met ui: 2 el (28 g) Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "4",
@@ -8498,7 +7827,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -8587,7 +7916,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipes_v1": [
         {
           "name": "Pasta rood",
@@ -8676,7 +8004,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -8745,10 +8073,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle4Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+Edit UiFor Pasta met ui: 150 g−1 pcs+Edit OlijfolieFor Pasta met ui: 2 el (28 g)Set amount",
-    "listAction": "Start shopping · 4 items",
+    "shoppingSections": "No aisle4Edit Rode appelsElstarEdit Kruidenmix1 packEdit UiFor Pasta met ui: 150 g1 pcsEdit OlijfolieFor Pasta met ui: 2 el (28 g) Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "4",
@@ -8853,7 +8179,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -8942,7 +8268,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipe_language_v1": "nl",
       "grocery_scanner_recipes_v1": [
         {
@@ -9032,7 +8357,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -9101,10 +8426,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Build and save recipes from your items",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle4Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+Edit UiFor Pasta met ui: 150 g−1 pcs+Edit OlijfolieFor Pasta met ui: 2 el (28 g)Set amount",
-    "listAction": "Start shopping · 4 items",
+    "shoppingSections": "No aisle4Edit Rode appelsElstarEdit Kruidenmix1 packEdit UiFor Pasta met ui: 150 g1 pcsEdit OlijfolieFor Pasta met ui: 2 el (28 g) Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "4",
@@ -9209,7 +8532,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -9298,7 +8621,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipe_language_v1": "nl",
       "grocery_scanner_recipes_v1": [
         {
@@ -9446,7 +8768,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -9507,7 +8829,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -9834,10 +9156,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle4Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+Edit UiFor Pasta met ui: 150 g−1 pcs+Edit OlijfolieFor Pasta met ui: 2 el (28 g)Set amount",
-    "listAction": "Start shopping · 4 items",
+    "shoppingSections": "No aisle4Edit Rode appelsElstarEdit Kruidenmix1 packEdit UiFor Pasta met ui: 150 g1 pcsEdit OlijfolieFor Pasta met ui: 2 el (28 g) Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "4",
@@ -9942,7 +9262,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -10031,7 +9351,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipe_language_v1": "nl",
       "grocery_scanner_recipes_v1": [
         {
@@ -10179,7 +9498,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",
@@ -10248,10 +9567,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "What you already have in stock",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle4Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+Edit UiFor Pasta met ui: 150 g−1 pcs+Edit OlijfolieFor Pasta met ui: 2 el (28 g)Set amount",
-    "listAction": "Start shopping · 4 items",
+    "shoppingSections": "No aisle4Edit Rode appelsElstarEdit Kruidenmix1 packEdit UiFor Pasta met ui: 150 g1 pcsEdit OlijfolieFor Pasta met ui: 2 el (28 g) Clear list…",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "4",
@@ -10354,7 +9671,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -10443,7 +9760,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipe_language_v1": "nl",
       "grocery_scanner_recipes_v1": [
         {
@@ -10591,7 +9907,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": []
     }
   },
@@ -10615,10 +9931,8 @@
     "barcodePreview": "",
     "scannerMessage": "External match: Volkoren pasta",
     "subtitle": "Nothing to buy",
-    "listMode": "Plan / Shop",
-    "listAddPreview": "",
-    "shoppingSections": "Your shopping list is emptyType what you need above, or scan a product on the Scanner tab.",
-    "listAction": "",
+    "shoppingSections": "Your list is emptyType what you need above, or scan a product on the Scanner tab.",
+    "listMove": "",
     "moveList": "Volkoren pastaNew",
     "badges": [
       "4",
@@ -10713,7 +10027,6 @@
         }
       },
       "grocery_scanner_items_v6": [],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipe_language_v1": "nl",
       "grocery_scanner_recipes_v1": [
         {
@@ -10861,7 +10174,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": []
     }
   },
@@ -10885,10 +10198,8 @@
     "barcodePreview": "",
     "scannerMessage": "Scanner idle.",
     "subtitle": "Scan a barcode or add an item by hand",
-    "listMode": "Plan / Shop · 4",
-    "listAddPreview": "",
-    "shoppingSections": "No aisle4Edit Rode appelsElstar−2+Edit KruidenmixScanned−1 pack+Edit UiFor Pasta met ui: 150 g−1 pcs+Edit OlijfolieFor Pasta met ui: 2 el (28 g)Set amount",
-    "listAction": "Start shopping · 4 items",
+    "shoppingSections": "No aisle4Edit Rode appelsElstarEdit Kruidenmix1 packEdit UiFor Pasta met ui: 150 g1 pcsEdit OlijfolieFor Pasta met ui: 2 el (28 g) Clear list…",
+    "listMove": "",
     "moveList": "",
     "badges": [
       "4",
@@ -10994,7 +10305,7 @@
           "id": "id-1",
           "updatedAt": "2026-01-15T10:00:00.000Z",
           "name": "Rode appels",
-          "quantity": 2,
+          "quantity": null,
           "unit": "",
           "category": "",
           "note": "Elstar",
@@ -11083,7 +10394,6 @@
           "bought": false
         }
       ],
-      "grocery_scanner_list_mode_v1": "plan",
       "grocery_scanner_recipe_language_v1": "nl",
       "grocery_scanner_recipes_v1": [
         {
@@ -11231,7 +10541,7 @@
           ]
         }
       ],
-      "grocery_scanner_release_seen_v1": "v45",
+      "grocery_scanner_release_seen_v1": "v46",
       "grocery_scanner_stock_v1": [
         {
           "id": "id-2",

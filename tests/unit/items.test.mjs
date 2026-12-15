@@ -119,24 +119,6 @@ test("items keep a stable id and time; repeated or missing ids are replaced", as
   assert.equal(ensureUniqueIds(list), false);
 });
 
-test("running low means at or below 20% of the last restock, rounded up", async () => {
-  const { isRunningLow } = await import("../../js/items.js");
-  const low = (quantity, restockQuantity) => isRunningLow({ quantity, restockQuantity });
-  // Restocked to 6: the threshold is ceil(1.2) = 2.
-  assert.equal(low(2, 6), true);
-  assert.equal(low(3, 6), false);
-  // Restocked to 3: the threshold is ceil(0.6) = 1.
-  assert.equal(low(1, 3), true);
-  assert.equal(low(2, 3), false);
-  // Weights work the same way: 500 g restock, low at 100 g or less.
-  assert.equal(low(100, 500), true);
-  assert.equal(low(101, 500), false);
-  // Without a quantity or a restock amount an item is never low.
-  assert.equal(low(null, 6), false);
-  assert.equal(low(1, null), false);
-  assert.equal(isRunningLow(createStockItem({ name: "Melk", quantity: 1 })), false);
-});
-
 test("a restock is recorded only when the quantity goes up", async () => {
   const { markRestocked } = await import("../../js/items.js");
   assert.equal(markRestocked({ quantity: 7, restockQuantity: 6 }, 1).restockQuantity, 7);
@@ -145,27 +127,4 @@ test("a restock is recorded only when the quantity goes up", async () => {
   assert.equal(markRestocked({ quantity: 4, restockQuantity: 6 }, 6).restockQuantity, 6);
   assert.equal(markRestocked({ quantity: 6, restockQuantity: 6 }, 6).restockQuantity, 6);
   assert.equal(markRestocked({ quantity: null, restockQuantity: 6 }, 6).restockQuantity, 6);
-});
-
-test("counted units get steppers; weights and volumes get presets instead", async () => {
-  const { isCountableUnit, unitPresets } = await import("../../js/items.js");
-  for (const unit of ["", "pcs", "pack", "bottle", "can", " PCS "]) {
-    assert.equal(isCountableUnit(unit), true, unit);
-    assert.deepEqual(unitPresets(unit), [], unit);
-  }
-  for (const unit of ["g", "kg", "ml", "l", "KG"]) {
-    assert.equal(isCountableUnit(unit), false, unit);
-  }
-  assert.deepEqual(
-    unitPresets("g").map((p) => `${p.quantity} ${p.unit}`),
-    ["100 g", "250 g", "500 g", "1 kg"]
-  );
-  assert.deepEqual(
-    unitPresets("ml").map((p) => `${p.quantity} ${p.unit}`),
-    ["250 ml", "500 ml", "1 l"]
-  );
-  assert.deepEqual(
-    unitPresets("l").map((p) => `${p.quantity} ${p.unit}`),
-    ["0.5 l", "1 l", "1.5 l", "2 l"]
-  );
 });

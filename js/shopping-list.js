@@ -1,10 +1,9 @@
-// The shopping list, in two modes. Plan builds the list: an add box that reads amounts ("2 l milk"),
-// steppers for counted items and an edit sheet. Shop is for the store: big tick boxes, progress, and
-// "Done shopping", which moves the ticked items to the pantry after a confirmation.
-// Items are found by their id, never by their position, so Undo and moves can't hit the wrong item.
-import { findSameNameItem, mergedAmount, parseAddInput } from "./add-parser.js";
+// The shopping list: one list grouped by aisle, with a tick box on every row. Ticked items collect
+// under "In your basket" at the bottom, and one button moves them all to the pantry after a confirmation.
+// Tapping an item opens the edit sheet (js/list-item-sheet.js), which is also the only place to delete.
+// Items are found by their id, never by their position, so a redraw can't make a change hit the wrong item.
 import { rememberAisle, suggestAisle } from "./aisle-memory.js";
-import { CATEGORY_ORDER, LIST_MODE_STORAGE_KEY, STOCK_STORAGE_KEY } from "./constants.js";
+import { CATEGORY_ORDER, OLD_LIST_MODE_STORAGE_KEY, STOCK_STORAGE_KEY } from "./constants.js";
 import {
   clearButton,
   listEls,
@@ -18,8 +17,6 @@ import { resetForm } from "./item-form.js";
 import {
   createShoppingItem,
   createStockItem,
-  isCountableUnit,
-  isRunningLow,
   markRestocked,
   mergeStockItems,
   normalizeCategory,
@@ -34,8 +31,6 @@ import { state } from "./state.js";
 import { renderMacroStatBlock } from "./statistics.js";
 import { refreshSubtitle, setSubtitleProvider, updateTabBadges } from "./tabs.js";
 import { setStatus, showToast } from "./ui.js";
-
-const SVG_NS = "http://www.w3.org/2000/svg";
 
 // ---------------------------------------------------------------------------
 // Small helpers
@@ -52,29 +47,10 @@ function el(tag, className, text) {
   return node;
 }
 
-function icon(pathData) {
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("fill", "none");
-  svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "2.5");
-  svg.setAttribute("stroke-linecap", "round");
-  svg.setAttribute("stroke-linejoin", "round");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(SVG_NS, "path");
-  path.setAttribute("d", pathData);
-  svg.appendChild(path);
-  return svg;
-}
-
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 function indexOfId(id) {
   return state.items.findIndex((item) => item.id === id);
-}
-
-function amountText(quantity, unit) {
-  return buildMetaText({ quantity, unit });
 }
 
 function toBuyCount() {
@@ -93,38 +69,6 @@ function rowSelector(id) {
   return `[data-id="${CSS.escape(id)}"]`;
 }
 
-// ---------------------------------------------------------------------------
-// Mode (Plan or Shop), remembered on this device
-// ---------------------------------------------------------------------------
-
-let storedMode = null;
-
-function readStoredMode() {
-  try {
-    return localStorage.getItem(LIST_MODE_STORAGE_KEY) === "shop" ? "shop" : "plan";
-  } catch (error) {
-    return "plan";
-  }
-}
-
-// An empty list can only be planned.
-function currentMode() {
-  if (storedMode === null) {
-    storedMode = readStoredMode();
-  }
-  return state.items.length === 0 ? "plan" : storedMode;
-}
-
-function setMode(mode) {
-  storedMode = mode;
-  try {
-    localStorage.setItem(LIST_MODE_STORAGE_KEY, mode);
-  } catch (error) {
-    // Not remembering the mode only means the list opens in Plan next time.
-  }
-  renderList();
-}
-
 // The header subtitle while the List tab is open.
 export function listSubtitle() {
   if (state.items.length === 0) {
@@ -139,43 +83,42 @@ export function listSubtitle() {
 // ---------------------------------------------------------------------------
 
 export function initShoppingList() {
+  try {
+    localStorage.removeItem(OLD_LIST_MODE_STORAGE_KEY);
+  } catch (error) {
+    // A leftover key is harmless; it is only tidied away.
+  }
   setSubtitleProvider("list", listSubtitle);
   initItemSheet();
 
-  listEls.planModeButton.addEventListener("click", () => setMode("plan"));
-  listEls.shopModeButton.addEventListener("click", () => setMode("shop"));
-
-  listEls.listAddInput.addEventListener("input", renderAddBox);
+  listEls.listAddInput.addEventListener("input", () => {
+    listEls.listAddButton.disabled = listEls.listAddInput.value.trim() === "";
+  });
   listEls.listAddInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.isComposing) {
       event.preventDefault();
-      addFromInput(false);
+      addFromInput();
     }
   });
-  listEls.listAddButton.addEventListener("click", () => addFromInput(false));
+  listEls.listAddButton.addEventListener("click", addFromInput);
 
-  listEls.listActionButton.addEventListener("click", () => {
-    if (currentMode() === "plan") {
-      setMode("shop");
-      listEls.shopModeButton.focus();
-    } else {
-      openMoveDialog();
-    }
-  });
-
+  listEls.listMoveButton.addEventListener("click", openMoveDialog);
   listEls.moveCancelButton.addEventListener("click", () => listEls.moveDialog.close());
   listEls.moveConfirmButton.addEventListener("click", moveBoughtToPantry);
   listEls.moveDialog.addEventListener("close", () => {
     if (listEls.moveDialog.open) {
       return;
     }
-    const back = listEls.listActionBar.classList.contains("hidden")
+    const back = listEls.listMoveBar.classList.contains("hidden")
       ? listEls.listAddInput
-      : listEls.listActionButton;
+      : listEls.listMoveButton;
     back.focus();
   });
 
-  initListMenu();
+  clearButton.addEventListener("click", () => {
+    clearAllItems();
+    listEls.listAddInput.focus();
+  });
 
   setSaveFailureHandler(showSaveError);
   listEls.listSaveRetryButton.addEventListener("click", () => {
@@ -184,42 +127,6 @@ export function initShoppingList() {
       setStatus("Your list and pantry are saved.");
       showToast("Saved");
     }
-  });
-}
-
-function initListMenu() {
-  const button = listEls.listMenuButton;
-  const menu = listEls.listMenu;
-  const close = (returnFocus) => {
-    menu.classList.add("hidden");
-    button.setAttribute("aria-expanded", "false");
-    if (returnFocus) {
-      button.focus();
-    }
-  };
-
-  button.addEventListener("click", () => {
-    const opening = menu.classList.contains("hidden");
-    menu.classList.toggle("hidden", !opening);
-    button.setAttribute("aria-expanded", String(opening));
-    if (opening) {
-      clearButton.focus();
-    }
-  });
-  menu.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      close(true);
-    }
-  });
-  document.addEventListener("click", (event) => {
-    if (!menu.classList.contains("hidden") && !event.target.closest(".list-menu-wrap")) {
-      close(false);
-    }
-  });
-  clearButton.addEventListener("click", () => {
-    close(false);
-    clearAllItems();
-    listEls.listAddInput.focus();
   });
 }
 
@@ -268,167 +175,35 @@ export function findDuplicateBarcodeIndex(barcode, ignoreIndex) {
 // Adding
 // ---------------------------------------------------------------------------
 
-// What the add box would do with the text typed so far, or null when nothing is typed.
-function planAdd() {
-  const parsed = parseAddInput(listEls.listAddInput.value);
-  if (parsed.name === "") {
-    return null;
-  }
-  const existing = findSameNameItem(state.items, parsed.name);
-  return {
-    parsed,
-    existing,
-    merge: existing ? mergedAmount(existing, parsed) : null,
-    aisle: suggestAisle(parsed.name, state.stockItems)
-  };
-}
-
-function renderAddBox() {
-  const plan = planAdd();
-  const button = listEls.listAddButton;
-  const preview = listEls.listAddPreview;
-  preview.innerHTML = "";
-
-  if (!plan) {
-    button.disabled = true;
-    button.textContent = "Add";
-    preview.classList.add("hidden");
-    listEls.listAddInput.removeAttribute("aria-describedby");
+// Adds what is typed as one new item. It goes into the aisle the same name was put in before, or
+// the aisle of the same item in the pantry (js/aisle-memory.js); the amount is set in the edit sheet.
+function addFromInput() {
+  const name = listEls.listAddInput.value.trim().replace(/\s+/g, " ");
+  if (name === "") {
     return;
   }
-
-  const { parsed, existing, merge, aisle } = plan;
-  button.disabled = false;
-  if (existing && merge) {
-    button.textContent = `Make it ${amountText(merge.quantity, merge.unit)}`;
-  } else if (existing) {
-    button.textContent = "Add anyway";
-  } else {
-    button.textContent = "Add";
-  }
-
-  preview.classList.remove("hidden");
-  listEls.listAddInput.setAttribute("aria-describedby", "listAddPreview");
-
-  preview.appendChild(el("p", "list-add-label", "Will be added as"));
-  const chips = el("div", "chips");
-  chips.appendChild(el("span", "chip chip-static chip-on", parsed.name));
-  if (parsed.quantity !== null) {
-    chips.appendChild(
-      el("span", "chip chip-static chip-on", amountText(parsed.quantity, parsed.unit))
-    );
-  }
-  const aisleChip = el("span", "chip chip-static" + (aisle ? " chip-on" : ""));
-  aisleChip.textContent = aisle ? aisle.category : "No aisle";
-  if (aisle) {
-    aisleChip.appendChild(
-      el("span", "chip-note", aisle.source === "pantry" ? "from pantry" : "as before")
-    );
-  }
-  chips.appendChild(aisleChip);
-  preview.appendChild(chips);
-
-  if (existing) {
-    const warning = el("div", "dupe-warning");
-    const existingAmount = buildMetaText(existing);
-    warning.appendChild(
-      el(
-        "strong",
-        "",
-        `${existing.name} is already on your list${existingAmount ? ` (${existingAmount})` : ""}.`
-      )
-    );
-    if (merge) {
-      const separate = el("button", "dupe-button", "Add as a separate item instead");
-      separate.type = "button";
-      separate.addEventListener("click", () => addFromInput(true));
-      warning.appendChild(separate);
-    }
-    preview.appendChild(warning);
-  }
-}
-
-// Adds what is typed in the add box. With the same name already on the list and amounts that can be
-// added up, the main action adds to that item ("Make it 4 l"); `separate` forces a new item instead.
-function addFromInput(separate) {
-  const plan = planAdd();
-  if (!plan) {
-    return;
-  }
-  const { parsed, existing, merge, aisle } = plan;
-
-  if (existing && merge && !separate) {
-    existing.quantity = merge.quantity;
-    existing.unit = merge.unit;
-    touchItem(existing);
-    setStatus(`Updated "${existing.name}" to ${amountText(merge.quantity, merge.unit)}.`);
-    showToast(`${existing.name} is now ${amountText(merge.quantity, merge.unit)}`);
-  } else {
-    state.items.push(
-      createShoppingItem({
-        name: parsed.name,
-        quantity: parsed.quantity,
-        unit: parsed.unit,
-        category: aisle ? aisle.category : ""
-      })
-    );
-    setStatus(`Added "${parsed.name}" to your shopping list.`);
-    showToast(`${parsed.name} added to your list`);
-  }
+  const aisle = suggestAisle(name, state.stockItems);
+  const item = createShoppingItem({ name, category: aisle ? aisle.category : "" });
+  state.items.push(item);
 
   listEls.listAddInput.value = "";
+  listEls.listAddButton.disabled = true;
   saveItems();
   renderList();
-  renderAddBox();
-  listEls.listAddInput.focus();
-}
-
-// A "running low" chip in the empty list: the pantry item goes on the list with the amount that brings
-// it back to its last restock level (2 eggs left of 10: buy 8), in the pantry's unit.
-function addFromPantry(stockItem) {
-  const topUp = Math.round((stockItem.restockQuantity - stockItem.quantity) * 1000) / 1000;
-  state.items.push(
-    createShoppingItem({
-      ...stockItem,
-      id: undefined,
-      updatedAt: undefined,
-      quantity: topUp > 0 ? topUp : null,
-      restockQuantity: null
-    })
-  );
-  saveItems();
-  renderList();
-  setStatus(`Added "${stockItem.name}" to your shopping list.`);
-  showToast(`${stockItem.name} added to your list`);
+  const where = aisle ? aisle.category : "your list";
+  setStatus(`Added "${name}" to ${where}.`);
+  showToast(`${name} added to ${where}`);
+  // A short highlight shows where the new row landed; the field stays ready for the next item.
+  const row = shoppingSections.querySelector(rowSelector(item.id));
+  if (row) {
+    row.classList.add("just-added");
+  }
   listEls.listAddInput.focus();
 }
 
 // ---------------------------------------------------------------------------
 // Changing and removing items
 // ---------------------------------------------------------------------------
-
-function stepItem(id, delta) {
-  const index = indexOfId(id);
-  if (index === -1) {
-    return;
-  }
-  const item = state.items[index];
-  const next = Math.round(((item.quantity || 0) + delta) * 1000) / 1000;
-  if (next < 1) {
-    return;
-  }
-  item.quantity = next;
-  touchItem(item);
-  saveItems();
-  renderList();
-  setStatus(`"${item.name}" is now ${buildMetaText(item)}.`);
-  const which = delta > 0 ? "more" : "fewer";
-  const other = delta > 0 ? "fewer" : "more";
-  focusAfterRender(
-    `${rowSelector(id)} [data-step="${which}"]:not(:disabled)`,
-    shoppingSections.querySelector(`${rowSelector(id)} [data-step="${other}"]`)
-  );
-}
 
 function toggleBought(id) {
   const index = indexOfId(id);
@@ -471,7 +246,7 @@ function saveFromSheet(id, fields) {
   renderList();
   setStatus(`Updated "${updated.name}".`);
   showToast(`${updated.name} updated`);
-  focusAfterRender(`${rowSelector(id)} .plan-row-main`, listEls.listAddInput);
+  focusAfterRender(`${rowSelector(id)} .list-row-main`, listEls.listAddInput);
 }
 
 function deleteItemById(id) {
@@ -485,24 +260,9 @@ function deleteItemById(id) {
   }
   saveItems();
   renderList();
-  setStatus(`Removed "${removed.name}".`);
-  showToast(
-    `${removed.name} deleted`,
-    { label: "Undo", onClick: () => undoDelete(removed, index) },
-    { icon: false }
-  );
+  setStatus(`Deleted "${removed.name}".`);
+  showToast(`${removed.name} deleted`, undefined, { icon: false });
   listEls.listAddInput.focus();
-}
-
-function undoDelete(item, index) {
-  if (indexOfId(item.id) !== -1) {
-    return;
-  }
-  state.items.splice(Math.min(index, state.items.length), 0, item);
-  saveItems();
-  renderList();
-  setStatus(`Put "${item.name}" back on your list.`);
-  focusAfterRender(`${rowSelector(item.id)} .plan-row-main`);
 }
 
 export function clearAllItems() {
@@ -529,7 +289,7 @@ export function clearAllItems() {
 }
 
 // ---------------------------------------------------------------------------
-// Done shopping: ticked items to the pantry
+// Moving ticked items to the pantry
 // ---------------------------------------------------------------------------
 
 // What moving one item does to the pantry, for the confirmation: [plain text, highlighted text].
@@ -637,54 +397,19 @@ export function renderList() {
   renderSavedRecipes();
   refreshSubtitle("list");
 
-  const mode = currentMode();
-  renderModeBar(mode);
-  listEls.listAddBox.classList.toggle("hidden", mode === "shop");
-
   shoppingSections.innerHTML = "";
-  if (mode === "shop") {
-    renderShop();
-  } else if (state.items.length === 0) {
+  if (state.items.length === 0) {
     renderEmpty();
   } else {
-    renderPlan();
+    renderItems();
   }
-  renderActionBar(mode);
+  renderMoveBar();
 }
 
-function renderModeBar(mode) {
-  const empty = state.items.length === 0;
-  listEls.planModeButton.setAttribute("aria-pressed", String(mode === "plan"));
-  listEls.shopModeButton.setAttribute("aria-pressed", String(mode === "shop"));
-  const toBuy = toBuyCount();
-  listEls.shopModeButton.textContent = toBuy === 0 ? "Shop" : `Shop · ${toBuy}`;
-  listEls.shopModeButton.disabled = empty;
-  if (empty) {
-    listEls.shopModeButton.setAttribute("aria-describedby", "shopModeHint");
-  } else {
-    listEls.shopModeButton.removeAttribute("aria-describedby");
-  }
-}
-
-function renderActionBar(mode) {
-  const bar = listEls.listActionBar;
-  const button = listEls.listActionButton;
-  const toBuy = toBuyCount();
-  const bought = state.items.length - toBuy;
-
-  if (mode === "plan" && toBuy > 0) {
-    button.textContent = `Start shopping · ${plural(toBuy, "item")}`;
-    button.className = "primary-button";
-    bar.classList.remove("hidden");
-  } else if (mode === "shop" && bought > 0) {
-    button.textContent = `Done shopping · move ${bought} to pantry`;
-    // The main action once everything is ticked; a quieter button while still shopping.
-    button.className = toBuy === 0 ? "primary-button" : "tonal-button";
-    bar.classList.remove("hidden");
-  } else {
-    button.textContent = "";
-    bar.classList.add("hidden");
-  }
+function renderMoveBar() {
+  const bought = state.items.length - toBuyCount();
+  listEls.listMoveButton.textContent = bought > 0 ? `Move ${bought} ticked to pantry` : "";
+  listEls.listMoveBar.classList.toggle("hidden", bought === 0);
 }
 
 // Items grouped by aisle, in the store order of CATEGORY_ORDER; items without an aisle come first.
@@ -699,181 +424,69 @@ function groupByAisle(items) {
     }));
 }
 
-function renderPlan() {
-  const card = el("section", "card plan-card");
+function renderGroup(card, label, items, headingClass = "") {
+  const heading = el("h3", `aisle-heading ${headingClass}`.trim());
+  heading.appendChild(el("span", "", label));
+  heading.appendChild(el("span", "aisle-count", String(items.length)));
+  card.appendChild(heading);
+  const list = el("ul", "list-rows");
+  items.forEach((item) => list.appendChild(createRow(item)));
+  card.appendChild(list);
+}
+
+// Still to buy, by aisle; then everything ticked under "In your basket", also in aisle order.
+function renderItems() {
+  const card = el("section", "card list-card");
   card.setAttribute("aria-label", "Your shopping list");
-  groupByAisle(state.items).forEach((group) => {
-    const heading = el("h3", "aisle-heading");
-    heading.appendChild(el("span", "", group.label));
-    heading.appendChild(el("span", "aisle-count", String(group.items.length)));
-    card.appendChild(heading);
-    const list = el("ul", "plan-list");
-    group.items.forEach((item) => list.appendChild(createPlanRow(item)));
-    card.appendChild(list);
-  });
+  groupByAisle(state.items.filter((item) => !item.bought)).forEach((group) =>
+    renderGroup(card, group.label, group.items)
+  );
+  const bought = groupByAisle(state.items.filter((item) => item.bought)).flatMap(
+    (group) => group.items
+  );
+  if (bought.length > 0) {
+    renderGroup(card, "In your basket", bought, "basket-heading");
+  }
+  listEls.listFoot.classList.remove("hidden");
+  card.appendChild(listEls.listFoot);
   shoppingSections.appendChild(card);
 }
 
-function createPlanRow(item) {
-  const li = el("li", "plan-row");
+function createRow(item) {
+  const li = el("li", item.bought ? "list-row bought" : "list-row");
   li.dataset.id = item.id;
+  const amount = buildMetaText(item);
 
-  const main = el("button", "plan-row-main");
+  const tick = el("label", "list-tick");
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = item.bought;
+  box.setAttribute("aria-label", amount ? `${item.name}, ${amount}` : item.name);
+  box.addEventListener("change", () => toggleBought(item.id));
+  tick.appendChild(box);
+  li.appendChild(tick);
+
+  const main = el("button", "list-row-main");
   main.type = "button";
-  main.appendChild(el("span", "sr-only", "Edit "));
-  main.appendChild(el("span", "plan-row-name", item.name));
-  const details = [];
+  const text = el("span", "list-row-text");
+  text.appendChild(el("span", "sr-only", "Edit "));
+  text.appendChild(el("span", "list-row-name", item.name));
   if (item.note) {
-    details.push(item.note);
+    text.appendChild(el("span", "list-row-note", item.note));
   }
-  if (item.bought) {
-    details.push("In your basket");
-  }
-  if (item.barcode) {
-    details.push("Scanned");
-  }
-  if (details.length > 0) {
-    main.appendChild(el("span", "plan-row-sub", details.join(" · ")));
+  main.appendChild(text);
+  if (amount) {
+    main.appendChild(el("span", "list-row-amount", amount));
   }
   main.addEventListener("click", () => openSheetFor(item.id, main));
   li.appendChild(main);
-
-  const hasQuantity = typeof item.quantity === "number" && item.quantity > 0;
-  if (hasQuantity && isCountableUnit(item.unit)) {
-    li.appendChild(createStepper(item));
-  } else {
-    const amount = el("button", "amount-button");
-    amount.type = "button";
-    if (hasQuantity) {
-      amount.appendChild(el("span", "", buildMetaText(item)));
-      amount.appendChild(icon("M6 9l6 6 6-6"));
-      amount.setAttribute("aria-label", `Amount, ${item.name}, ${buildMetaText(item)}. Change`);
-    } else {
-      amount.classList.add("ghost");
-      amount.textContent = "Set amount";
-      amount.setAttribute("aria-label", `Set amount, ${item.name}`);
-    }
-    amount.addEventListener("click", () => openSheetFor(item.id, amount));
-    li.appendChild(amount);
-  }
   return li;
 }
 
-function createStepper(item) {
-  const stepper = el("span", "stepper");
-  const minus = el("button", "stepper-button", "−");
-  minus.type = "button";
-  minus.dataset.step = "fewer";
-  minus.disabled = item.quantity <= 1;
-  minus.setAttribute(
-    "aria-label",
-    minus.disabled ? `One fewer, ${item.name} (1 is the least)` : `One fewer, ${item.name}`
-  );
-  minus.addEventListener("click", () => stepItem(item.id, -1));
-
-  const value = el("span", "stepper-value", buildMetaText(item));
-
-  const plus = el("button", "stepper-button", "+");
-  plus.type = "button";
-  plus.dataset.step = "more";
-  plus.setAttribute("aria-label", `One more, ${item.name}`);
-  plus.addEventListener("click", () => stepItem(item.id, 1));
-
-  stepper.appendChild(minus);
-  stepper.appendChild(value);
-  stepper.appendChild(plus);
-  return stepper;
-}
-
 function renderEmpty() {
+  listEls.listFoot.classList.add("hidden");
   const card = el("section", "card list-empty");
-  const glyph = el("div", "list-empty-glyph");
-  glyph.appendChild(
-    icon("M9 6h11M9 12h11M9 18h11M4.5 6l.75.75L6.5 5M4.5 12l.75.75L6.5 11M4.5 18l.75.75L6.5 17")
-  );
-  card.appendChild(glyph);
-  card.appendChild(el("h3", "", "Your shopping list is empty"));
+  card.appendChild(el("h3", "", "Your list is empty"));
   card.appendChild(el("p", "", "Type what you need above, or scan a product on the Scanner tab."));
-
-  const low = state.stockItems.filter(
-    (stockItem) => isRunningLow(stockItem) && !findSameNameItem(state.items, stockItem.name)
-  );
-  if (low.length > 0) {
-    card.appendChild(el("p", "list-add-label", "Running low in your pantry"));
-    const chips = el("div", "chips chips-center");
-    low.forEach((stockItem) => {
-      const chip = el("button", "chip");
-      chip.type = "button";
-      chip.appendChild(document.createTextNode(`+ ${stockItem.name}`));
-      chip.appendChild(el("span", "chip-note", `${buildMetaText(stockItem)} left`));
-      chip.setAttribute(
-        "aria-label",
-        `Add ${stockItem.name} to your list. ${buildMetaText(stockItem)} left in your pantry`
-      );
-      chip.addEventListener("click", () => addFromPantry(stockItem));
-      chips.appendChild(chip);
-    });
-    card.appendChild(chips);
-  }
   shoppingSections.appendChild(card);
-}
-
-function renderShop() {
-  const total = state.items.length;
-  const bought = total - toBuyCount();
-
-  const progress = el("div", "shop-progress");
-  const label = el("p", "shop-progress-label", `${bought} of ${total} in your basket`);
-  label.id = "shopProgressLabel";
-  const bar = el("div", "shop-progress-bar");
-  bar.setAttribute("role", "progressbar");
-  bar.setAttribute("aria-labelledby", "shopProgressLabel");
-  bar.setAttribute("aria-valuemin", "0");
-  bar.setAttribute("aria-valuemax", String(total));
-  bar.setAttribute("aria-valuenow", String(bought));
-  const fill = el("span", "shop-progress-fill");
-  fill.style.width = `${Math.round((bought / total) * 100)}%`;
-  bar.appendChild(fill);
-  progress.appendChild(label);
-  progress.appendChild(bar);
-  shoppingSections.appendChild(progress);
-
-  if (bought === total) {
-    const done = el("section", "card list-all-done");
-    const badge = el("div", "list-empty-glyph round");
-    badge.appendChild(icon("M5 12.5l4.5 4.5L19 7.5"));
-    done.appendChild(badge);
-    done.appendChild(el("h3", "", "Everything's in your basket"));
-    done.appendChild(
-      el("p", "", "Move it to your pantry so recipes and cooking know what you have.")
-    );
-    shoppingSections.appendChild(done);
-  }
-
-  groupByAisle(state.items).forEach((group) => {
-    shoppingSections.appendChild(el("h3", "shop-aisle", group.label));
-    const list = el("ul", "card shop-list");
-    group.items.forEach((item) => {
-      const li = el("li");
-      li.dataset.id = item.id;
-      const row = el("label", "shop-row");
-      const box = document.createElement("input");
-      box.type = "checkbox";
-      box.checked = item.bought;
-      box.addEventListener("change", () => toggleBought(item.id));
-      const name = el("span", "shop-name", item.name);
-      if (item.note) {
-        name.appendChild(el("span", "shop-note", item.note));
-      }
-      row.appendChild(box);
-      row.appendChild(name);
-      const amount = buildMetaText(item);
-      if (amount) {
-        row.appendChild(el("span", "shop-amount", amount));
-      }
-      li.appendChild(row);
-      list.appendChild(li);
-    });
-    shoppingSections.appendChild(list);
-  });
 }
