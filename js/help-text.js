@@ -13,12 +13,11 @@ export const HELP_SECTIONS = {
   list: {
     title: "Shopping list",
     lines: [
-      'Plan: type an item with or without an amount, such as "2 l milk" or "500g mince", and tap Add. Items you put in an aisle before, or have in your pantry, land in that aisle.',
-      'Already on the list? The button offers to add the amount to it ("Make it 4 l") instead of a second copy.',
-      "Use − and + for things you count; tap an amount in g, kg, ml or l, or an item's name, to change it, its aisle or note, or to delete it (with Undo).",
-      "Shop: big tick boxes for the store, with your progress at the top. The list and mode are kept on this device only.",
-      '"Done shopping" moves everything you ticked into the pantry after you confirm; what you didn\'t tick stays on the list.',
-      "An empty list suggests pantry items that are running low (at or below a fifth of what you last stocked up to)."
+      "Type an item and tap Add. It goes into the aisle you used for it before, or its aisle in the pantry; otherwise under No aisle.",
+      "Tick an item when it's in your basket; ticked items move to In your basket at the bottom.",
+      "Tap an item to change its name, amount, aisle or note. Delete is there too and asks first: it can't be undone.",
+      '"Move to pantry" moves everything you ticked into the pantry after you confirm; what you didn\'t tick stays on the list.',
+      "The list is kept on this device only."
     ]
   },
   pantry: {
